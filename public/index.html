@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>АЛЬФА — Заказы</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">А</span>
+        <span class="brand-text"><strong>АЛЬФА</strong><span>Заказы</span></span>
+      </div>
+      <div class="service-status" id="service-status" data-state="checking">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="service-status-text">Проверка сервиса…</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card form-card">
+        <header class="card-header">
+          <h1>Форма оформления заказа</h1>
+          <p>
+            Заказ создаётся только после проверки наличия товара в каталоге.
+            Поля со звёздочкой обязательны.
+          </p>
+        </header>
+
+        <form id="order-form" novalidate>
+          <div class="grid">
+            <label class="field">
+              <span class="field-label">Идентификатор товара *</span>
+              <input
+                id="productId"
+                name="productId"
+                type="text"
+                maxlength="64"
+                autocomplete="off"
+                placeholder="1001"
+                required
+              />
+              <small class="field-error" data-error-for="productId"></small>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Количество *</span>
+              <input id="quantity" name="quantity" type="number" min="1" step="1" value="1" required />
+              <small class="field-error" data-error-for="quantity"></small>
+            </label>
+
+            <label class="field field-wide">
+              <span class="field-label">Имя покупателя *</span>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                maxlength="100"
+                autocomplete="name"
+                placeholder="Иван Иванов"
+                required
+              />
+              <small class="field-error" data-error-for="name"></small>
+            </label>
+
+            <label class="field field-wide">
+              <span class="field-label">Контактные данные *</span>
+              <input
+                id="contact"
+                name="contact"
+                type="text"
+                maxlength="120"
+                autocomplete="email"
+                placeholder="ivan@example.com или +7 900 000-00-00"
+                required
+              />
+              <small class="field-error" data-error-for="contact"></small>
+            </label>
+          </div>
+
+          <button id="submit-button" class="submit" type="submit">Оформить заказ</button>
+        </form>
+
+        <div id="result" class="result" data-state="idle" role="status" aria-live="polite">
+          <span class="result-title">Ожидание оформления заказа</span>
+          <span class="result-text">Заполните форму и отправьте запрос.</span>
+        </div>
+      </section>
+
+      <aside class="card side-card">
+        <h2>Демонстрационные товары</h2>
+        <p class="muted">
+          Данные из локальной заглушки каталога. Нажмите на товар, чтобы подставить ID.
+        </p>
+
+        <ul class="product-list" id="product-list">
+          <li>
+            <button type="button" class="product" data-product-id="1001" data-stock="15">
+              <span class="product-name">Клавиатура</span>
+              <span class="product-meta"><code>1001</code><span class="stock">15 шт.</span></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="product" data-product-id="1002" data-stock="3">
+              <span class="product-name">Мышь</span>
+              <span class="product-meta"><code>1002</code><span class="stock">3 шт.</span></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="product" data-product-id="1004" data-stock="1">
+              <span class="product-name">Кабель USB-C</span>
+              <span class="product-meta"><code>1004</code><span class="stock">1 шт.</span></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="product" data-product-id="1003" data-stock="0">
+              <span class="product-name">Монитор</span>
+              <span class="product-meta"><code>1003</code><span class="stock stock-empty">0 шт.</span></span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="note">
+          <strong>Повторная отправка</strong>
+          <p>
+            Форма передаёт заголовок <code>Idempotency-Key</code> и сохраняет его
+            при сетевой ошибке, чтобы не создать дубликат заказа.
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Прототип интегратора каталога и заказов</span>
+      <span class="muted">Сервис: <code>order-integration</code></span>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
